@@ -178,7 +178,7 @@
 
     .queue-box {
       margin-top: 12px; border: 1.5px solid #38bdf8; border-radius: 16px;
-      background: rgba(6, 14, 32, 0.94); padding: 12px;
+      background: rgba(6, 14, 32, 0.96); padding: 12px;
     }
     .queue-top {
       display: flex; align-items: center; justify-content: space-between; gap: 8px;
@@ -190,6 +190,19 @@
     }
     .queue-preview { display: flex; gap: 10px; align-items: center; margin-bottom: 10px; }
     .queue-thumb { width: 64px; height: 64px; border-radius: 12px; object-fit: cover; flex-shrink: 0; border: 1px solid rgba(56, 189, 248, 0.5); }
+    .queue-controls {
+      background: rgba(15, 23, 42, 0.72); border: 1px solid rgba(56, 189, 248, 0.28);
+      border-radius: 12px; padding: 10px; margin-bottom: 10px;
+    }
+    .queue-control-label { font-size: 12px; font-weight: 700; color: #38bdf8; margin-bottom: 5px; display: block; }
+    .queue-controls select { padding: 9px 12px; font-size: 13.5px; border-radius: 10px; }
+    .queue-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
+    .q-cat-chip {
+      padding: 6px 11px; border-radius: 10px; font-size: 12.5px; font-weight: 600;
+      background: var(--input-bg); border: 1px solid rgba(148, 163, 184, 0.35); color: #e2e8f0; cursor: pointer;
+    }
+    .q-cat-chip.suggested:not(.active) { border-style: dashed; border-color: var(--accent-yellow); color: #fef08a; }
+    .q-cat-chip.active { background: linear-gradient(135deg, #0a3cff, #38bdf8); border-color: var(--accent-yellow); color: #fff; }
     .queue-actions { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 7px; }
 
     label.field-label { display: block; font-size: 13.5px; font-weight: 600; color: #f1f5f9; margin: 13px 0 6px; }
@@ -363,6 +376,42 @@
             <div id="queueImgStatus" style="font-size:11.5px; color:#6ee7b7; margin-top:2px;">พร้อมเข้าลิสต์</div>
           </div>
         </div>
+
+        <div class="queue-controls">
+          <div class="row-2">
+            <div>
+              <span class="queue-control-label">สถานะความปลอดภัยไอดีนี้</span>
+              <select id="queueSecurity">
+                <option value="การีน่าสะอาด">การีน่าสะอาด</option>
+                <option value="ติดแค่เบอร์พร้อมเปลี่ยน">ติดแค่เบอร์พร้อมเปลี่ยน</option>
+                <option value="ติดแค่เมลล์พร้อมเปลี่ยน">ติดแค่เมลล์พร้อมเปลี่ยน</option>
+                <option value="เบอร์/เมลล์พร้อมเปลี่ยน">เบอร์/เมลล์พร้อมเปลี่ยน</option>
+                <option value="การีน่าแค่เมลล์ยกเมลล์">การีน่าแค่เมลล์ยกเมลล์</option>
+                <option value="การีน่า/เฟส/เมลล์/ ยกหมด">การีน่า/เฟส/เมลล์/ ยกหมด</option>
+                <option value="ล็อค google ยก">ล็อค google ยก</option>
+                <option value="ล็อค Line ยก">ล็อค Line ยก</option>
+              </select>
+            </div>
+            <div>
+              <span class="queue-control-label">สถานะการขาย</span>
+              <select id="queueStatus">
+                <option value="available">มีสต็อก</option>
+                <option value="sold">ขายแล้ว/หมด</option>
+              </select>
+            </div>
+          </div>
+
+          <span class="queue-control-label" style="margin-top:9px;">หมวดหมู่สกินเด่น (เลือกได้หลายอัน)</span>
+          <div class="queue-chips" id="queueCatChips">
+            <div class="q-cat-chip" data-cat="ทั่วไป">ทั่วไป</div>
+            <div class="q-cat-chip" data-cat="Dimensions">Dimensions</div>
+            <div class="q-cat-chip" data-cat="อนิเมะ">อนิเมะ</div>
+            <div class="q-cat-chip" data-cat="Miracle">Miracle</div>
+            <div class="q-cat-chip" data-cat="Mythical">Mythical</div>
+            <div class="q-cat-chip" data-cat="Ultimate">Ultimate</div>
+          </div>
+        </div>
+
         <div class="queue-actions">
           <button class="btn btn-gold btn-sm" type="button" onclick="commitQueueItem(false)">เข้าลิสต์ &amp; ถัดไป</button>
           <button class="btn btn-dark btn-sm" type="button" onclick="commitQueueItem(true)">ข้าม/เว้นว่างรูป</button>
@@ -552,6 +601,9 @@
       document.querySelectorAll(".cat-chip").forEach((chip) => {
         chip.classList.toggle("suggested", currentSuggestions.includes(chip.dataset.cat));
       });
+      document.querySelectorAll(".q-cat-chip").forEach((chip) => {
+        chip.classList.toggle("suggested", currentSuggestions.includes(chip.dataset.cat));
+      });
 
       const bar = document.getElementById("suggestBar");
       const textEl = document.getElementById("suggestText");
@@ -664,6 +716,17 @@
       showStatus(`กระจายข้อมูล ${parsed.code || "รายการใหม่"} ลงฟอร์มแล้ว`);
     }
 
+    function getQueueSelectedCategories() {
+      return Array.from(document.querySelectorAll(".q-cat-chip.active")).map((c) => c.dataset.cat);
+    }
+
+    function setQueueSelectedCategories(cats) {
+      const list = Array.isArray(cats) ? cats : [];
+      document.querySelectorAll(".q-cat-chip").forEach((chip) => {
+        chip.classList.toggle("active", list.includes(chip.dataset.cat));
+      });
+    }
+
     async function startBatchQueue() {
       const raw = document.getElementById("quickPasteInput").value.trim();
       if (!raw) { showStatus("วางข้อความหลายไอดี (คั่นบรรทัดว่าง) ก่อนเริ่มคิวครับ", true); return; }
@@ -673,6 +736,9 @@
 
       batchQueue = parsedList;
       batchIndex = 0;
+      document.getElementById("queueSecurity").value = document.getElementById("itemSecurity").value;
+      document.getElementById("queueStatus").value = document.getElementById("itemStatus").value;
+      setQueueSelectedCategories(getSelectedCategories());
       document.getElementById("queueBox").classList.remove("hidden");
       await renderCurrentQueueItem();
     }
@@ -715,9 +781,9 @@
     function commitQueueItem(clearImage) {
       const parsed = batchQueue[batchIndex];
       if (!parsed) return;
-      const selectedCats = getSelectedCategories();
-      const selectedSec = document.getElementById("itemSecurity").value;
-      const selectedStatus = document.getElementById("itemStatus").value;
+      const selectedCats = getQueueSelectedCategories();
+      const selectedSec = document.getElementById("queueSecurity").value;
+      const selectedStatus = document.getElementById("queueStatus").value;
 
       const itemObj = syncStoreFields({
         code: parsed.code, id: parsed.code,
@@ -727,7 +793,7 @@
         security: selectedSec,
         sold: selectedStatus === "sold", soldOut: selectedStatus === "sold",
         stockStatus: selectedStatus,
-        categories: [...selectedCats],
+        categories: selectedCats.length ? [...selectedCats] : ["ทั่วไป"],
         createdAt: Date.now()
       });
 
@@ -737,7 +803,7 @@
 
       saveDraftLocal();
       renderList();
-      showStatus(`เข้าลิสต์ ${parsed.code} แล้ว${clearImage ? " (เว้นว่างรูป)" : ""}`);
+      showStatus(`เข้าลิสต์ ${parsed.code} แล้ว (${itemObj.categories.join(", ")} · ${selectedSec})`);
       batchIndex++;
       renderCurrentQueueItem();
     }
@@ -947,6 +1013,10 @@
       chip.classList.toggle("active");
       refreshCategorySuggestions();
     }));
+    document.querySelectorAll(".q-cat-chip").forEach((chip) => chip.addEventListener("click", () => {
+      chip.classList.toggle("active");
+    }));
+
     function getSelectedCategories() { return Array.from(document.querySelectorAll(".cat-chip.active")).map((c) => c.dataset.cat); }
     function setSelectedCategories(cats) {
       const list = Array.isArray(cats) ? cats : [];
@@ -1006,7 +1076,9 @@
       const existingCreated = editingIndex >= 0 && stockItems[editingIndex] ? stockItems[editingIndex].createdAt : Date.now();
       const itemObj = syncStoreFields({
         code: normalizedCode, id: normalizedCode, price, oldPrice, heroes, skins, note, image,
-        security, sold: stockStatus === "sold", soldOut: stockStatus === "sold", stockStatus, categories, createdAt: existingCreated || Date.now()
+        security, sold: stockStatus === "sold", soldOut: stockStatus === "sold", stockStatus,
+        categories: categories.length ? categories : ["ทั่วไป"],
+        createdAt: existingCreated || Date.now()
       });
 
       delete brokenMap[normalizedCode];
