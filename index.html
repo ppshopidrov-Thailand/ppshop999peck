@@ -3,7 +3,6 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <link rel="apple-touch-icon" href="IMG_0629.jpeg">
   <title>PPSHOP ADMIN - จัดการสต็อกสดผ่าน JSONBin</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -151,10 +150,48 @@
     .brand-sub { font-size: 12.5px; color: var(--text-muted); margin-top: 4px; }
     .header-actions { display: flex; flex-direction: column; gap: 6px; flex-shrink: 0; }
 
+    .draft-alert-bar {
+      background: linear-gradient(135deg, rgba(234, 88, 12, 0.28), rgba(250, 204, 21, 0.22));
+      border: 1.5px solid #facc15; border-radius: 16px; padding: 12px 14px; margin-bottom: 14px;
+      display: flex; align-items: center; justify-content: space-between; gap: 10px; box-shadow: 0 6px 20px rgba(234, 88, 12, 0.25);
+    }
+    .draft-alert-text { font-size: 13px; color: #fef08a; font-weight: 600; line-height: 1.4; }
+
+    .quick-paste-panel {
+      border: 1.5px solid rgba(250, 204, 21, 0.55);
+      background: linear-gradient(180deg, rgba(10, 25, 60, 0.82) 0%, rgba(7, 10, 20, 0.86) 100%);
+    }
+    .quick-title {
+      font-size: 15px; font-weight: 800; color: var(--accent-yellow);
+      display: flex; align-items: center; justify-content: space-between; margin-bottom: 6px;
+    }
+    .quick-hint {
+      font-size: 12px; color: #cbd5e1; background: rgba(0, 0, 0, 0.35);
+      padding: 8px 10px; border-radius: 10px; margin-bottom: 8px; line-height: 1.45; border-left: 3px solid var(--accent-blue);
+    }
+    .quick-hint code { color: #fef08a; font-family: 'Kanit', sans-serif; font-weight: 600; }
+
+    .queue-box {
+      margin-top: 12px; border: 1.5px solid #38bdf8; border-radius: 16px;
+      background: rgba(6, 14, 32, 0.94); padding: 12px;
+    }
+    .queue-top {
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      margin-bottom: 10px; padding-bottom: 8px; border-bottom: 1px solid rgba(148, 163, 184, 0.25);
+    }
+    .queue-badge {
+      background: var(--accent-yellow); color: #0b1120; font-size: 12px;
+      font-weight: 800; padding: 3px 10px; border-radius: 999px;
+    }
+    .queue-preview { display: flex; gap: 10px; align-items: center; margin-bottom: 10px; }
+    .queue-thumb { width: 64px; height: 64px; border-radius: 12px; object-fit: cover; flex-shrink: 0; border: 1px solid rgba(56, 189, 248, 0.5); }
+    .queue-actions { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 7px; }
+
     label.field-label { display: block; font-size: 13.5px; font-weight: 600; color: #f1f5f9; margin: 13px 0 6px; }
     label.field-label:first-child { margin-top: 0; }
     input, select, textarea { width: 100%; background: var(--input-bg); border: 1.5px solid rgba(148, 163, 184, 0.32); border-radius: 13px; padding: 12px 14px; color: #fff; font-size: 15px; outline: none; }
     input:focus, select:focus, textarea:focus { background: var(--input-focus); border-color: var(--accent-yellow); }
+    textarea { resize: vertical; line-height: 1.45; font-size: 14px; }
 
     .id-prefix-wrap { display: flex; align-items: center; padding: 1.5px; border-radius: 13px; background: var(--frame-grad); background-size: 280% 280%; animation: fireRun 3.5s linear infinite; }
     .id-prefix-badge { padding: 12px 14px; border-radius: 11.5px 0 0 11.5px; background: rgba(10, 60, 255, 0.45); color: var(--accent-yellow); font-weight: 800; font-size: 15px; }
@@ -168,8 +205,10 @@
     .pill-skin { background: var(--accent-yellow); color: #0b1120; }
 
     .cat-chips { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 6px; }
-    .cat-chip { padding: 7px 12px; border-radius: 11px; font-size: 13px; font-weight: 600; background: var(--input-bg); border: 1px solid rgba(148, 163, 184, 0.35); color: #e2e8f0; cursor: pointer; }
+    .cat-chip { padding: 7px 12px; border-radius: 11px; font-size: 13px; font-weight: 600; background: var(--input-bg); border: 1px solid rgba(148, 163, 184, 0.35); color: #e2e8f0; cursor: pointer; transition: all 0.15s ease; }
+    .cat-chip.suggested:not(.active) { border-style: dashed; border-color: var(--accent-yellow); color: #fef08a; box-shadow: 0 0 0 1px rgba(250, 204, 21, 0.25); }
     .cat-chip.active { background: linear-gradient(135deg, #0a3cff, #38bdf8); border-color: var(--accent-yellow); color: #fff; }
+    .suggest-bar { margin-top: 8px; font-size: 12px; color: #fef08a; display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
 
     .img-preview-card { margin-top: 10px; border: 1.5px solid rgba(56, 189, 248, 0.35); border-radius: 14px; background: var(--input-bg); padding: 10px; display: flex; align-items: center; justify-content: space-between; gap: 10px; }
     .img-preview-left { display: flex; align-items: center; gap: 10px; min-width: 0; }
@@ -278,6 +317,53 @@
       </div>
     </div>
 
+    <div id="draftAlertBar" class="draft-alert-bar hidden">
+      <div class="draft-alert-text">
+        💾 <strong>เซฟร่างในเครื่องอัตโนมัติแล้ว</strong><br/>
+        มีรายการใหม่ที่ยังไม่ขึ้นหน้าร้าน กดปุ่มเหลือง "บันทึกลง JSONBin" เมื่อพร้อม
+      </div>
+      <div style="display:flex; flex-direction:column; gap:5px; flex-shrink:0;">
+        <button class="btn btn-gold btn-sm" type="button" onclick="saveToJSONBin()">อัปขึ้นหน้าร้านเลย</button>
+        <button class="btn btn-dark btn-sm" type="button" onclick="discardDraft()">ล้างร่าง</button>
+      </div>
+    </div>
+
+    <div class="panel quick-paste-panel">
+      <div class="quick-title">
+        <span>⚡ วางข้อมูลด่วน (แยกบรรทัดต่อ 1 ไอดี)</span>
+        <span style="font-size:11px; color:#38bdf8; font-weight:600;">Auto-Save เปิดอยู่</span>
+      </div>
+      <div class="quick-hint">
+        ลำดับบรรทัดที่แนะนำ (คั่นหลายไอดีด้วยบรรทัดว่าง):<br/>
+        <code>PP8072</code> → <code>4500</code> → <code>119/339</code> → <code>อนิเมะ 3 สกิน</code> → <code>https://...</code> → <code>5900</code>
+      </div>
+      <textarea id="quickPasteInput" rows="5" oninput="refreshCategorySuggestions()" placeholder="PP8072&#10;4500&#10;119/339&#10;อนิเมะ 3 สกิน&#10;https://...&#10;5900"></textarea>
+      <div class="btn-grid-2">
+        <button class="btn btn-gold" type="button" onclick="startBatchQueue()">เริ่มคิว 1/N (ลงรัวไม่เด้ง)</button>
+        <button class="btn btn-grad" type="button" onclick="quickFillForm()">กระจายลงฟอร์มด้านล่าง</button>
+      </div>
+
+      <div id="queueBox" class="queue-box hidden">
+        <div class="queue-top">
+          <span id="queueCounter" class="queue-badge">คิว 1 / 1</span>
+          <button class="btn btn-dark btn-sm" type="button" onclick="cancelBatchQueue()">ปิดคิว</button>
+        </div>
+        <div class="queue-preview">
+          <img id="queueThumb" src="https://i.postimg.cc/DZNr49NW/IMG-0629.jpeg" alt="queue" class="queue-thumb" />
+          <div style="min-width:0; flex:1;">
+            <div id="queueTitle" style="font-size:15px; font-weight:800; color:#fff;">#PP8072 · ฿4,500</div>
+            <div id="queueMeta" style="font-size:12px; color:#cbd5e1;">HERO 119 / SKIN 339</div>
+            <div id="queueImgStatus" style="font-size:11.5px; color:#6ee7b7; margin-top:2px;">พร้อมเข้าลิสต์</div>
+          </div>
+        </div>
+        <div class="queue-actions">
+          <button class="btn btn-gold btn-sm" type="button" onclick="commitQueueItem(false)">เข้าลิสต์ &amp; ถัดไป</button>
+          <button class="btn btn-dark btn-sm" type="button" onclick="commitQueueItem(true)">ข้าม/เว้นว่างรูป</button>
+          <button class="btn btn-red btn-sm" type="button" onclick="skipQueueItem()">ข้ามไอดีนี้</button>
+        </div>
+      </div>
+    </div>
+
     <div class="panel">
       <label class="field-label">รหัสไอดี (ระบบเติม #PP ให้อัตโนมัติ พิมพ์แค่ตัวเลขได้เลย)</label>
       <div class="id-prefix-wrap">
@@ -295,7 +381,7 @@
       </div>
 
       <label class="field-label">หมายเหตุเพิ่มเติม เช่น แรงก์คอน / เมลยก (เว้นว่างได้)</label>
-      <input type="text" id="itemNote" placeholder="เช่น แรงก์คอน / เมลยก" />
+      <input type="text" id="itemNote" oninput="refreshCategorySuggestions()" placeholder="เช่น แรงก์คอน / เมลยก" />
 
       <label class="field-label">ลิงก์รูปภาพ (แนะนำลิงก์ตรง i.ibb.co หรือเว้นว่างได้)</label>
       <input type="url" id="itemImage" placeholder="https://i.ibb.co/..." oninput="updatePreviewCard()" />
@@ -343,6 +429,10 @@
         <div class="cat-chip" data-cat="Mythical">Mythical</div>
         <div class="cat-chip" data-cat="Ultimate">Ultimate</div>
       </div>
+      <div id="suggestBar" class="suggest-bar hidden">
+        <span id="suggestText"></span>
+        <button type="button" class="btn btn-dark btn-sm" onclick="applySuggestedCategories()">รับคำแนะนำที่ยังไม่ติ๊ก</button>
+      </div>
 
       <label class="field-label">ราคาเก่า (เว้นว่างได้)</label>
       <input type="number" id="itemOldPrice" placeholder="เช่น 3990" inputmode="numeric" />
@@ -377,7 +467,7 @@
         </div>
       </details>
 
-      <div id="statusBanner" class="status-banner">พร้อมใช้งาน — ซิงก์ฟิลด์สต็อกตรงกับหน้าร้านแล้ว</div>
+      <div id="statusBanner" class="status-banner">พร้อมใช้งาน — ระบบเซฟร่างอัตโนมัติในเครื่องเปิดอยู่</div>
     </div>
 
     <div class="panel">
@@ -402,12 +492,250 @@
     const DEFAULT_BG = "https://i.postimg.cc/DZNr49NW/IMG-0629.jpeg";
     const FIVE_DAYS_MS = 5 * 24 * 60 * 60 * 1000;
     const BG_OPACITY = "0.78";
+    const DRAFT_STORAGE_KEY = "ppshop_stock_draft_v1";
+
+    // --- ข้อ 1: พจนานุกรมคำช่วยเดาหมวดหมู่ (ไม่ทับของที่จิ้มเอง) ---
+    const CATEGORY_KEYWORDS = {
+      "อนิเมะ": ["อนิเมะ", "anime", "คอสเมะ", "ทันจิโร่", "เนซึโกะ", "เอวา", "เอวานเกเลี่ยน", "ฮันเตอร์", "กอร์น", "คิรัวร์", "บลีช", "ดราก้อนบอล", "sao", "ดาบพิฆาต"],
+      "Dimensions": ["dimensions", "dim", "มิติ", "ไดเมนชั่น", "ลอเรียล", "นาครอส", "แวน", "วิร่า", "เทล"],
+      "Miracle": ["miracle", "มิราเคิล", "เมจิก", "ปาฏิหาริย์"],
+      "Mythical": ["mythical", "มิธิคอล", "เทพ", "ตำนาน"],
+      "Ultimate": ["ultimate", "อัลติเมท", "สูงสุด", "evo", "คอสเมะลิง"]
+    };
 
     let stockItems = [];
     let editingIndex = -1;
     let currentFilter = "all";
     let brokenMap = {};
     let bgVisible = true;
+    let currentSuggestions = [];
+
+    let batchQueue = [];
+    let batchIndex = 0;
+
+    function detectCategoriesFromText(text) {
+      const lower = String(text || "").toLowerCase();
+      if (!lower.trim()) return [];
+      const found = [];
+      for (const [cat, words] of Object.entries(CATEGORY_KEYWORDS)) {
+        if (words.some((w) => lower.includes(w.toLowerCase()))) found.push(cat);
+      }
+      return found;
+    }
+
+    function refreshCategorySuggestions(sourceText) {
+      const noteText = document.getElementById("itemNote").value || "";
+      const quickText = document.getElementById("quickPasteInput").value || "";
+      const combined = sourceText !== undefined ? sourceText : `${noteText} ${quickText}`;
+      currentSuggestions = detectCategoriesFromText(combined);
+
+      const chips = document.querySelectorAll(".cat-chip");
+      chips.forEach((chip) => {
+        const isSuggested = currentSuggestions.includes(chip.dataset.cat);
+        chip.classList.toggle("suggested", isSuggested);
+      });
+
+      const bar = document.getElementById("suggestBar");
+      const textEl = document.getElementById("suggestText");
+      const selected = getSelectedCategories();
+      const pending = currentSuggestions.filter((c) => !selected.includes(c));
+      if (pending.length) {
+        textEl.textContent = `💡 แนะนำจากข้อความ: ${pending.join(", ")} (ยังไม่ทับของที่เลือก)`;
+        bar.classList.remove("hidden");
+      } else {
+        bar.classList.add("hidden");
+      }
+    }
+
+    function applySuggestedCategories() {
+      if (!currentSuggestions.length) return;
+      document.querySelectorAll(".cat-chip").forEach((chip) => {
+        if (currentSuggestions.includes(chip.dataset.cat)) chip.classList.add("active");
+      });
+      refreshCategorySuggestions();
+    }
+
+    function saveDraftLocal() {
+      try {
+        localStorage.setItem(DRAFT_STORAGE_KEY, JSON.stringify({ savedAt: Date.now(), items: stockItems }));
+        document.getElementById("draftAlertBar").classList.remove("hidden");
+      } catch (e) { console.warn("Draft save failed", e); }
+    }
+
+    function clearDraftLocal() {
+      localStorage.removeItem(DRAFT_STORAGE_KEY);
+      document.getElementById("draftAlertBar").classList.add("hidden");
+    }
+
+    function discardDraft() {
+      if (!confirm("ต้องการล้างร่างที่ค้างไว้ แล้วโหลดข้อมูลล่าสุดจาก JSONBin แทนใช่ไหม?")) return;
+      clearDraftLocal();
+      loadFromJSONBin(false);
+    }
+
+    function parseQuickLine(rawText) {
+      const lines = String(rawText || "").split(/\r?\n/).map((l) => l.trim()).filter(Boolean);
+      if (!lines.length) return null;
+
+      let codeNum = "";
+      let price = 0;
+      let heroes = 0;
+      let skins = 0;
+      let image = "";
+      let oldPrice = "";
+      const noteParts = [];
+      const remainingLines = [];
+
+      for (const line of lines) {
+        const urlMatch = line.match(/https?:\/\/[^\s]+/i);
+        if (urlMatch && !image) {
+          image = urlMatch[0].trim();
+          const rest = line.replace(urlMatch[0], "").trim();
+          if (rest) remainingLines.push(rest);
+        } else {
+          remainingLines.push(line);
+        }
+      }
+
+      const priceCandidates = [];
+      for (let i = 0; i < remainingLines.length; i++) {
+        const line = remainingLines[i];
+        if (!codeNum) {
+          const ppMatch = line.match(/^#?PP\s*(\d+)$/i);
+          if (ppMatch) { codeNum = ppMatch[1]; continue; }
+        }
+        const slashMatch = line.match(/^(\d+)\s*\/\s*(\d+)$/);
+        if (slashMatch) { heroes = Number(slashMatch[1]); skins = Number(slashMatch[2]); continue; }
+
+        const oldMatch = line.match(/^(?:ราคาเก่า|ราคาเดิม|เดิม|ปกติ)\s*[:=]?\s*(\d[\d,]*)$/i);
+        if (oldMatch) { oldPrice = Number(oldMatch[1].replace(/,/g, "")); continue; }
+
+        const numOnlyMatch = line.match(/^(\d[\d,]*)\s*(?:บาท|฿)?$/i);
+        if (numOnlyMatch) {
+          const val = Number(numOnlyMatch[1].replace(/,/g, ""));
+          if (!codeNum && val < 100000 && i === 0) codeNum = String(val);
+          else priceCandidates.push(val);
+          continue;
+        }
+        noteParts.push(line);
+      }
+
+      if (priceCandidates.length >= 1) price = priceCandidates[0];
+      if (priceCandidates.length >= 2 && !oldPrice) oldPrice = priceCandidates[1];
+
+      const note = noteParts.join(" / ").replace(/\s+/g, " ").trim();
+      if (!codeNum && !price && !heroes && !skins && !image && !note) return null;
+
+      return { codeNum, code: codeNum ? `#PP${codeNum}` : "", price, oldPrice, heroes, skins, image, note };
+    }
+
+    function quickFillForm() {
+      const raw = document.getElementById("quickPasteInput").value.trim();
+      if (!raw) { showStatus("กรุณาวางข้อความในกล่องวางข้อมูลด่วนก่อนครับ", true); return; }
+      const parsed = parseQuickLine(raw);
+      if (!parsed) { showStatus("อ่านข้อมูลไม่สำเร็จ ลองตรวจรูปแบบบรรทัดครับ", true); return; }
+      if (parsed.codeNum) document.getElementById("itemCode").value = parsed.codeNum;
+      if (parsed.price) document.getElementById("itemPrice").value = parsed.price;
+      if (parsed.heroes) document.getElementById("itemHeroes").value = parsed.heroes;
+      if (parsed.skins) document.getElementById("itemSkins").value = parsed.skins;
+      if (parsed.note) document.getElementById("itemNote").value = parsed.note;
+      if (parsed.image) document.getElementById("itemImage").value = parsed.image;
+      if (parsed.oldPrice) document.getElementById("itemOldPrice").value = parsed.oldPrice;
+      updatePreviewCard();
+      refreshCategorySuggestions(parsed.note || raw);
+      showStatus(`กระจายข้อมูล ${parsed.code || "รายการใหม่"} ลงฟอร์มแล้ว (คงหมวดหมู่และสถานะที่เลือกไว้)`);
+    }
+
+    async function startBatchQueue() {
+      const raw = document.getElementById("quickPasteInput").value.trim();
+      if (!raw) { showStatus("วางข้อความหลายไอดี (คั่นบรรทัดว่าง) ก่อนเริ่มคิวครับ", true); return; }
+      const blocks = raw.split(/\n\s*\n+/).map((b) => b.trim()).filter(Boolean);
+      const parsedList = blocks.map(parseQuickLine).filter((p) => p && p.code);
+      if (!parsedList.length) { showStatus("ไม่พบรหัสไอดีที่อ่านได้ในคิวครับ", true); return; }
+
+      batchQueue = parsedList;
+      batchIndex = 0;
+      document.getElementById("queueBox").classList.remove("hidden");
+      await renderCurrentQueueItem();
+    }
+
+    async function renderCurrentQueueItem() {
+      if (batchIndex >= batchQueue.length) {
+        document.getElementById("quickPasteInput").value = "";
+        cancelBatchQueue();
+        refreshCategorySuggestions("");
+        showStatus("ลงครบทุกไอดีในคิวแล้ว! ล้างกล่องให้พร้อมวางไอดีถัดไป หรือกด 'บันทึกลง JSONBin' ได้เลย");
+        return;
+      }
+      const item = batchQueue[batchIndex];
+      refreshCategorySuggestions(item.note || "");
+      document.getElementById("queueCounter").textContent = `คิว ${batchIndex + 1} / ${batchQueue.length}`;
+      document.getElementById("queueTitle").textContent = `${item.code} · ฿${Number(item.price || 0).toLocaleString()}${item.oldPrice ? ` (เดิม ฿${Number(item.oldPrice).toLocaleString()})` : ""}`;
+      document.getElementById("queueMeta").textContent = `HERO ${item.heroes || 0} / SKIN ${item.skins || 0}${item.note ? ` · ${item.note}` : ""}`;
+
+      const thumb = document.getElementById("queueThumb");
+      const imgStatus = document.getElementById("queueImgStatus");
+      if (!item.image) {
+        thumb.src = DEFAULT_BG;
+        imgStatus.textContent = "ไม่มีลิงก์รูป (จะใช้รูปสำรอง)";
+        imgStatus.style.color = "#cbd5e1";
+        return;
+      }
+      thumb.src = item.image;
+      imgStatus.textContent = "กำลังเช็กรูปในคิว...";
+      imgStatus.style.color = "#facc15";
+      const probe = await probeImage(item.image);
+      if (probe.ok) {
+        imgStatus.textContent = `รูปพร้อม (${probe.width}×${probe.height})`;
+        imgStatus.style.color = "#6ee7b7";
+      } else {
+        imgStatus.textContent = `⚠️ ${probe.reason} — กด 'ข้าม/เว้นว่างรูป' ได้เลย`;
+        imgStatus.style.color = "#fda4af";
+      }
+    }
+
+    function commitQueueItem(clearImage) {
+      const parsed = batchQueue[batchIndex];
+      if (!parsed) return;
+      const selectedCats = getSelectedCategories();
+      const selectedSec = document.getElementById("itemSecurity").value;
+      const selectedStatus = document.getElementById("itemStatus").value;
+
+      const itemObj = syncStoreFields({
+        code: parsed.code, id: parsed.code,
+        price: parsed.price, oldPrice: parsed.oldPrice || "",
+        heroes: parsed.heroes, skins: parsed.skins,
+        note: parsed.note, image: clearImage ? "" : parsed.image,
+        security: selectedSec,
+        sold: selectedStatus === "sold", soldOut: selectedStatus === "sold",
+        stockStatus: selectedStatus,
+        categories: [...selectedCats],
+        createdAt: Date.now()
+      });
+
+      const existingIdx = stockItems.findIndex((it) => normalizePpId(it.code || it.id) === parsed.code);
+      if (existingIdx >= 0) stockItems[existingIdx] = itemObj;
+      else stockItems.unshift(itemObj);
+
+      saveDraftLocal();
+      renderList();
+      showStatus(`เข้าลิสต์ ${parsed.code} แล้ว${clearImage ? " (เว้นว่างรูป)" : ""} — คงหมวดหมู่และสถานะเดิมไว้`);
+      batchIndex++;
+      renderCurrentQueueItem();
+    }
+
+    function skipQueueItem() {
+      const skipped = batchQueue[batchIndex];
+      batchIndex++;
+      renderCurrentQueueItem();
+      if (skipped) showStatus(`ข้าม ${skipped.code} แล้ว`);
+    }
+
+    function cancelBatchQueue() {
+      batchQueue = [];
+      batchIndex = 0;
+      document.getElementById("queueBox").classList.add("hidden");
+    }
 
     function setLockTheme(mode) {
       const screen = document.getElementById("lockScreen");
@@ -456,27 +784,13 @@
       const skins = Number(item.skins || 0);
       const title = buildStoreTitle(code, heroes, skins, note);
 
-      item.code = code;
-      item.id = code;
-      item.heroes = heroes;
-      item.skins = skins;
-      item.note = note;
-      item.security = security;
-      item.sold = isSold;
-      item.soldOut = isSold;
-      item.available = !isSold;
-      item.inStock = !isSold;
-      item.stock = isSold ? 0 : 1;
-      item.quantity = isSold ? 0 : 1;
-      item.soldCount = isSold ? 1 : 0;
-      item.status = security;
-      item.stockStatus = isSold ? "sold" : "available";
-      item.createdAt = createdAt;
-      item.isNew = fresh;
-      item.newBadge = fresh;
-      item.title = title;
-      item.name = title;
-      item.desc = note || title;
+      item.code = code; item.id = code; item.heroes = heroes; item.skins = skins;
+      item.note = note; item.security = security; item.sold = isSold; item.soldOut = isSold;
+      item.available = !isSold; item.inStock = !isSold; item.stock = isSold ? 0 : 1;
+      item.quantity = isSold ? 0 : 1; item.soldCount = isSold ? 1 : 0;
+      item.status = security; item.stockStatus = isSold ? "sold" : "available";
+      item.createdAt = createdAt; item.isNew = fresh; item.newBadge = fresh;
+      item.title = title; item.name = title; item.desc = note || title;
       item.details = [security, note].filter(Boolean).join(" · ");
       return item;
     }
@@ -533,11 +847,15 @@
     function saveMasterKeyLocal() { localStorage.setItem("ppshop_jsonbin_key", document.getElementById("masterKeyInput").value.trim()); }
     function showStatus(msg, isError = false) { const el = document.getElementById("statusBanner"); el.textContent = msg; el.classList.toggle("error", isError); }
 
-    document.querySelectorAll(".cat-chip").forEach((chip) => chip.addEventListener("click", () => chip.classList.toggle("active")));
+    document.querySelectorAll(".cat-chip").forEach((chip) => chip.addEventListener("click", () => {
+      chip.classList.toggle("active");
+      refreshCategorySuggestions();
+    }));
     function getSelectedCategories() { return Array.from(document.querySelectorAll(".cat-chip.active")).map((c) => c.dataset.cat); }
     function setSelectedCategories(cats) {
       const list = Array.isArray(cats) ? cats : [];
       document.querySelectorAll(".cat-chip").forEach((chip) => chip.classList.toggle("active", list.includes(chip.dataset.cat)));
+      refreshCategorySuggestions();
     }
 
     function probeImage(url) {
@@ -599,13 +917,12 @@
       if (editingIndex >= 0) {
         delete brokenMap[getItemKey(stockItems[editingIndex], editingIndex)];
         stockItems[editingIndex] = itemObj;
-        showStatus(`อัปเดตรายการ ${normalizedCode} ในลิสต์แล้ว (กดบันทึกลง JSONBin เพื่ออัปเดตหน้าร้าน)`);
+        showStatus(`อัปเดตรายการ ${normalizedCode} และเซฟร่างในเครื่องแล้ว`);
       } else {
         stockItems.unshift(itemObj);
-        showStatus(`เพิ่มรายการ ${normalizedCode} เข้าลิสต์แล้ว (กดบันทึกลง JSONBin เพื่ออัปเดตหน้าร้าน)`);
+        showStatus(`เพิ่มรายการ ${normalizedCode} และเซฟร่างในเครื่องแล้ว`);
       }
-      resetForm();
-      renderList();
+      saveDraftLocal(); resetForm(); renderList();
     }
 
     function resetForm() {
@@ -648,20 +965,17 @@
       if (!confirm(`ยืนยันลบรายการ ${code} ออกจากลิสต์?`)) return;
       delete brokenMap[getItemKey(item, index)];
       stockItems.splice(index, 1);
-      renderList();
-      showStatus(`ลบรายการ ${code} ออกจากลิสต์แล้ว (กดบันทึกลง JSONBin เพื่ออัปเดตหน้าร้าน)`);
+      saveDraftLocal(); renderList();
+      showStatus(`ลบรายการ ${code} แล้ว (เซฟร่างในเครื่องอัตโนมัติ)`);
     }
 
     function toggleSoldStatus(index) {
       const item = stockItems[index];
       if (!item) return;
       const nextSold = !isItemSold(item);
-      item.sold = nextSold;
-      item.soldOut = nextSold;
-      item.stockStatus = nextSold ? "sold" : "available";
-      syncStoreFields(item);
-      renderList();
-      showStatus(`เปลี่ยนสถานะ ${normalizePpId(item.code || item.id)} เป็น "${nextSold ? "ขายแล้ว/หมด" : "มีสต็อก"}" (กดบันทึกลง JSONBin)`);
+      item.sold = nextSold; item.soldOut = nextSold; item.stockStatus = nextSold ? "sold" : "available";
+      syncStoreFields(item); saveDraftLocal(); renderList();
+      showStatus(`เปลี่ยนสถานะ ${normalizePpId(item.code || item.id)} เป็น "${nextSold ? "ขายแล้ว/หมด" : "มีสต็อก"}"`);
     }
 
     function copySalesPitch(index) {
@@ -682,14 +996,13 @@
         item.note = item.note ? (item.note.includes(cleanExtra) ? item.note : `${item.note} / ${cleanExtra}`) : cleanExtra;
         syncStoreFields(item);
       });
-      renderList();
+      saveDraftLocal(); renderList();
       showStatus(`เพิ่มหมายเหตุ "${cleanExtra}" ให้ครบทั้ง ${stockItems.length} รายการแล้ว`);
     }
 
     async function scanAllBrokenImages() {
       showStatus("กำลังสแกนตรวจรูปเสียทั้งลิสต์...");
-      brokenMap = {};
-      let brokenCount = 0;
+      brokenMap = {}; let brokenCount = 0;
       for (let i = 0; i < stockItems.length; i++) {
         if (!stockItems[i].image) continue;
         const res = await probeImage(stockItems[i].image);
@@ -712,8 +1025,7 @@
         const record = data.record;
         stockItems = Array.isArray(record) ? record : (record?.items || record?.accounts || []);
         stockItems.forEach(item => { if (item && typeof item === "object") { item.createdAt = item.createdAt || Date.now(); syncStoreFields(item); } });
-        brokenMap = {};
-        renderList();
+        brokenMap = {}; clearDraftLocal(); renderList();
         showStatus(`โหลดสำเร็จ (${stockItems.length} รายการ)`);
       } catch (err) {
         if (isInitial && !key) showStatus("พร้อมใช้งาน — เปิดเมนู 'ตั้งค่า JSONBin & รูปพื้นหลัง' เพื่อใส่ X-Master-Key แล้วกดโหลดสต็อกได้เลย", false);
@@ -732,12 +1044,9 @@
           method: "PUT", headers: { "Content-Type": "application/json", "X-Master-Key": key }, body: JSON.stringify(payload)
         });
         if (!res.ok) throw new Error(`HTTP ${res.status}`);
-        stockItems = payload;
-        renderList();
+        stockItems = payload; clearDraftLocal(); renderList();
         showStatus(`บันทึกลง JSONBin สำเร็จ! อัปเดตหน้าร้านแล้ว (${stockItems.length} รายการ)`);
-      } catch (err) {
-        showStatus(`บันทึกไม่สำเร็จ: ${err.message}`, true);
-      }
+      } catch (err) { showStatus(`บันทึกไม่สำเร็จ: ${err.message}`, true); }
     }
 
     function exportBackupJSON() {
@@ -758,7 +1067,7 @@
           const parsed = JSON.parse(e.target.result);
           const list = Array.isArray(parsed) ? parsed : (parsed.items || parsed.accounts || []);
           stockItems = list.map(item => syncStoreFields({ ...item, createdAt: item.createdAt || Date.now() }));
-          brokenMap = {}; renderList();
+          brokenMap = {}; saveDraftLocal(); renderList();
           showStatus(`กู้คืนข้อมูลจากไฟล์สำรองสำเร็จ (${stockItems.length} รายการ) — กดบันทึกลง JSONBin เพื่ออัปเดตหน้าร้าน`);
         } catch (err) { showStatus(`อ่านไฟล์สำรองไม่สำเร็จ: ${err.message}`, true); }
       };
@@ -838,6 +1147,20 @@
       const savedBg = localStorage.getItem("ppshop_admin_bg");
       if (savedBg) { document.getElementById("bgUrlInput").value = savedBg; applyCustomBg(); }
       if (sessionStorage.getItem("ppshop_admin_unlocked") === "1") document.getElementById("lockScreen").classList.add("hidden");
+
+      const draftRaw = localStorage.getItem(DRAFT_STORAGE_KEY);
+      if (draftRaw) {
+        try {
+          const parsedDraft = JSON.parse(draftRaw);
+          if (parsedDraft && Array.isArray(parsedDraft.items) && parsedDraft.items.length > 0) {
+            stockItems = parsedDraft.items.map(it => syncStoreFields({ ...it }));
+            document.getElementById("draftAlertBar").classList.remove("hidden");
+            renderList();
+            showStatus(`กู้คืนร่างที่ค้างไว้ในเครื่องอัตโนมัติ (${stockItems.length} รายการ) — กดปุ่มเหลืองด้านบนเพื่ออัปขึ้นหน้าร้าน`, false);
+            return;
+          }
+        } catch (e) { localStorage.removeItem(DRAFT_STORAGE_KEY); }
+      }
       loadFromJSONBin(true);
     });
   </script>
