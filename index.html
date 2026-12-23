@@ -1207,24 +1207,24 @@
       let sourceLabel = "";
 
       try {
-        const headers = {};
-        if (key) headers["X-Master-Key"] = key;
-        const res = await fetch(`https://api.jsonbin.io/v3/b/${binId}/latest`, { headers, cache: "no-store" });
-        if (!res.ok) throw new Error(`HTTP ${res.status}`);
-        const data = await res.json();
-        const record = data.record;
-        loadedList = Array.isArray(record) ? record : (record?.items || record?.accounts || []);
-        sourceLabel = "JSONBin";
-      } catch (binErr) {
+        loadedList = await fetchFromGitHubFallback();
+        sourceLabel = "GitHub (หน้าร้านล่าสุด)";
+      } catch (ghErr) {
         try {
-          loadedList = await fetchFromGitHubFallback();
-          sourceLabel = "GitHub สำรอง";
-        } catch (ghErr) {
+          const headers = {};
+          if (key) headers["X-Master-Key"] = key;
+          const res = await fetch(`https://api.jsonbin.io/v3/b/${binId}/latest`, { headers, cache: "no-store" });
+          if (!res.ok) throw new Error(`HTTP ${res.status}`);
+          const data = await res.json();
+          const record = data.record;
+          loadedList = Array.isArray(record) ? record : (record?.items || record?.accounts || []);
+          sourceLabel = "JSONBin สำรอง";
+        } catch (binErr) {
           if (isInitial) {
             document.getElementById("settingsDetails").open = true;
-            showStatus("ยังโหลดอัตโนมัติไม่ได้ — เปิดเมนูตั้งค่าด้านล่างเพื่อเช็ก X-Master-Key หรือ GitHub PAT ครับ", true);
+            showStatus("ยังโหลดอัตโนมัติไม่ได้ — เปิดเมนูตั้งค่าด้านล่างเพื่อเช็ก GitHub PAT หรือ X-Master-Key ครับ", true);
           } else {
-            showStatus(`โหลดไม่สำเร็จ: JSONBin (${binErr.message}) / GitHub (${ghErr.message})`, true);
+            showStatus(`โหลดไม่สำเร็จ: GitHub (${ghErr.message}) / JSONBin (${binErr.message})`, true);
           }
           return;
         }
