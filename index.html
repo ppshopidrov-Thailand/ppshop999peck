@@ -403,11 +403,12 @@
 
           <span class="queue-control-label" style="margin-top:9px;">หมวดหมู่สกินเด่น (เลือกได้หลายอัน)</span>
           <div class="queue-chips" id="queueCatChips">
-            <div class="q-cat-chip" data-cat="ทั่วไป">ทั่วไป</div>
+            <div class="q-cat-chip" data-cat="Infinite">Infinite</div>
+            <div class="q-cat-chip" data-cat="Eternal">Eternal</div>
             <div class="q-cat-chip" data-cat="Dimensions">Dimensions</div>
-            <div class="q-cat-chip" data-cat="อนิเมะ">อนิเมะ</div>
-            <div class="q-cat-chip" data-cat="Miracle">Miracle</div>
             <div class="q-cat-chip" data-cat="Mythical">Mythical</div>
+            <div class="q-cat-chip" data-cat="EVO">EVO</div>
+            <div class="q-cat-chip" data-cat="Miracle">Miracle</div>
             <div class="q-cat-chip" data-cat="Ultimate">Ultimate</div>
           </div>
         </div>
@@ -478,11 +479,12 @@
 
       <label class="field-label">หมวดหมู่สกินเด่น (เลือกได้หลายอัน)</label>
       <div class="cat-chips" id="catChips">
-        <div class="cat-chip" data-cat="ทั่วไป">ทั่วไป</div>
+        <div class="cat-chip" data-cat="Infinite">Infinite</div>
+        <div class="cat-chip" data-cat="Eternal">Eternal</div>
         <div class="cat-chip" data-cat="Dimensions">Dimensions</div>
-        <div class="cat-chip" data-cat="อนิเมะ">อนิเมะ</div>
-        <div class="cat-chip" data-cat="Miracle">Miracle</div>
         <div class="cat-chip" data-cat="Mythical">Mythical</div>
+        <div class="cat-chip" data-cat="EVO">EVO</div>
+        <div class="cat-chip" data-cat="Miracle">Miracle</div>
         <div class="cat-chip" data-cat="Ultimate">Ultimate</div>
       </div>
       <div id="suggestBar" class="suggest-bar hidden">
@@ -564,11 +566,13 @@
     const DRAFT_STORAGE_KEY = "ppshop_stock_draft_v2";
 
     const CATEGORY_KEYWORDS = {
-      "อนิเมะ": ["อนิเมะ", "anime", "คอสเมะ", "ทันจิโร่", "เนซึโกะ", "เอวา", "เอวานเกเลี่ยน", "ฮันเตอร์", "กอร์น", "คิรัวร์", "บลีช", "ดราก้อนบอล", "sao", "ดาบพิฆาต"],
+      "Infinite": ["infinite", "อินฟินิท"],
+      "Eternal": ["eternal", "อีเทอร์นอล"],
       "Dimensions": ["dimensions", "dim", "มิติ", "ไดเมนชั่น", "ลอเรียล", "นาครอส", "แวน", "วิร่า", "เทล"],
-      "Miracle": ["miracle", "มิราเคิล", "เมจิก", "ปาฏิหาริย์"],
       "Mythical": ["mythical", "มิธิคอล", "เทพ", "ตำนาน"],
-      "Ultimate": ["ultimate", "อัลติเมท", "สูงสุด", "evo", "คอสเมะลิง"]
+      "EVO": ["evo", "อีโว", "คอสเมะลิง"],
+      "Miracle": ["miracle", "มิราเคิล", "เมจิก", "ปาฏิหาริย์"],
+      "Ultimate": ["ultimate", "อัลติเมท", "สูงสุด"]
     };
 
     let stockItems = [];
@@ -793,7 +797,7 @@
         security: selectedSec,
         sold: selectedStatus === "sold", soldOut: selectedStatus === "sold",
         stockStatus: selectedStatus,
-        categories: selectedCats.length ? [...selectedCats] : ["ทั่วไป"],
+        categories: selectedCats.length ? [...selectedCats] : ["Infinite"],
         createdAt: Date.now()
       });
 
@@ -1077,7 +1081,7 @@
       const itemObj = syncStoreFields({
         code: normalizedCode, id: normalizedCode, price, oldPrice, heroes, skins, note, image,
         security, sold: stockStatus === "sold", soldOut: stockStatus === "sold", stockStatus,
-        categories: categories.length ? categories : ["ทั่วไป"],
+        categories: categories.length ? categories : ["Infinite"],
         createdAt: existingCreated || Date.now()
       });
 
@@ -1370,7 +1374,7 @@
         const code = normalizePpId(item.code || item.id);
         const isSold = isItemSold(item);
         const isNew = !isSold && isWithinFiveDays(item.createdAt);
-        const catsText = (item.categories && item.categories.length) ? item.categories.join(", ") : "ทั่วไป";
+        const catsText = (item.categories && item.categories.length) ? item.categories.join(", ") : "Infinite";
         const isBroken = !!brokenMap[getItemKey(item, idx)];
         const card = document.createElement("div");
         card.className = "stock-item" + (isBroken ? " broken-img" : "");
